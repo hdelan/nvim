@@ -11,6 +11,13 @@ autocmd("VimEnter", {
   end,
 })
 
+-- Keep coc off in markdown buffers (only those, unlike a global :CocDisable)
+autocmd({ "BufNewFile", "BufReadPre" }, {
+  group = augroup,
+  pattern = { "*.md", "*.markdown" },
+  callback = function() vim.b.coc_enabled = 0 end,
+})
+
 -- Highlight status symbols (✓ ✗ ∙ →). Re-applied on colorscheme change,
 -- since :colorscheme clears custom highlight groups.
 local function set_symbol_hl()

@@ -9,6 +9,7 @@ o.wrap = false
 o.matchpairs:append("<:>")
 o.colorcolumn = "80"
 o.background = "light"
+o.foldenable = false
 
 o.tabstop = 2
 o.softtabstop = 2
@@ -17,5 +18,6 @@ o.expandtab = true
 o.smartindent = true
 
 vim.filetype.add({
-  extension = { ptx = "asm" },
+  extension = { ptx = "asm", clmetadata = "asm" },
+  pattern = { [".*%.spv%.txt"] = "spirv" },
 })

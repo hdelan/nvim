@@ -2,8 +2,7 @@
 -- Update with :lua vim.pack.update()
 
 -- Globals read by plugins at load time
-local clang_format_py = vim.fs.joinpath(vim.env.HOME, "llvm/clang/tools/clang-format/clang-format.py")
-vim.g.fmtv_clang_format_py = clang_format_py
+vim.g.fmtv_clang_format_py = require("config.platform").clang_format_py
 vim.g.fmtv_no_mappings = 1
 vim.g.focus_use_default_mapping = 0
 vim.g.vimtex_compiler_latexmk = { aux_dir = ".build" }
@@ -30,6 +29,8 @@ vim.pack.add({
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("nvim-treesitter/nvim-treesitter-context"),
   gh("Scuilion/markdown-drawer"),
+  gh("preservim/vim-markdown"),
+  gh("kbenzie/vim-spirv"),
 })
 
 require("nvim-tree").setup({
@@ -55,6 +56,3 @@ require("treesitter-context").setup({
   mode = "cursor", -- 'cursor' | 'topline'
   zindex = 20,
 })
-
--- Return the clang-format script path for keymaps
-return { clang_format_py = clang_format_py }

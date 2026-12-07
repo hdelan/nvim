@@ -2,7 +2,7 @@ local map = vim.keymap.set
 local s = { silent = true }
 
 -- Formative / clang-format
-local clang_format_py = require("config.plugins").clang_format_py
+local clang_format_py = vim.fn.fnameescape(require("config.platform").clang_format_py)
 map("n", "<C-I>", "<Cmd>py3f " .. clang_format_py .. "<CR>")
 map("i", "<C-I>", "<C-o><Cmd>py3f " .. clang_format_py .. "<CR>")
 map("n", "<leader>kk", "<Plug>FormativeLine", { remap = true })
@@ -56,6 +56,9 @@ end, { silent = true, expr = true })
 
 -- NvimTree
 map("n", "<leader>tt", "<Cmd>NvimTreeOpen<CR>", s)
+map("n", "<leader>ts", "<Cmd>NvimTreeOpen<CR>", s)
+map("n", "<leader>n", "<Cmd>NvimTreeFocus<CR>", s)
+map("n", "<leader>tf", "<Cmd>NvimTreeFindFile<CR>", s)
 
 -- Digraphs
 map("i", "<leader>bb", "<C-k>Sb", s)
@@ -82,6 +85,7 @@ map("n", "<leader>jj", "<Cmd>edit ~/.local/journal.md<CR>", s)
 map("n", "<leader>sm", "<Cmd>set mouse=a<CR>", s)
 map("n", "<leader>nm", "<Cmd>set mouse=<CR>", s)
 map("n", "<leader>ww", [[<Cmd>%s/\s\+$//e<CR>]], s)
+map("n", "<leader>cr", [[<Cmd>%s/\r//ge<CR>]], s)
 
 -- Terminal
 map("n", "<leader>tr", "<Cmd>terminal<CR>", s)
@@ -94,8 +98,9 @@ local function pdf_word_count()
     vim.notify("No PDF found: " .. pdf, vim.log.levels.WARN)
     return
   end
-  local out = vim.system({ "sh", "-c", 'pdftotext "$1" - | wc -w', "sh", pdf }, { text = true }):wait()
-  print("PDF words: " .. vim.trim(out.stdout))
+  local out = vim.system({ "pdftotext", pdf, "-" }, { text = true }):wait()
+  local _, words = out.stdout:gsub("%S+", "")
+  print("PDF words: " .. words)
 end
 
 map("n", "<leader>wp", pdf_word_count, { desc = "PDF word count" })
