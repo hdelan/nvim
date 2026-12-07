@@ -1,0 +1,101 @@
+local map = vim.keymap.set
+local s = { silent = true }
+
+-- Formative / clang-format
+local clang_format_py = require("config.plugins").clang_format_py
+map("n", "<C-I>", "<Cmd>py3f " .. clang_format_py .. "<CR>")
+map("i", "<C-I>", "<C-o><Cmd>py3f " .. clang_format_py .. "<CR>")
+map("n", "<leader>kk", "<Plug>FormativeLine", { remap = true })
+map("n", "<leader>ka", "<Plug>FormativeFile", { remap = true })
+map("v", "<leader>k", "<Plug>FormativeVis", { remap = true })
+
+-- Git blame
+map("n", "<leader>s", "<Cmd>call gitblame#echo()<CR>", s)
+
+-- Fix the previous spelling mistake
+map("i", "<leader><C-l>", "<C-g>u<Esc>[s1z=`]a<C-g>u", s)
+
+-- Nvim config
+-- Open init.lua in a vertical split and load the other config files as
+-- buffers, so <Tab>/<S-Tab> cycles through them
+local function edit_config()
+  vim.cmd.vsplit(vim.env.MYVIMRC)
+  local lua_dir = vim.fs.joinpath(vim.fn.stdpath("config"), "lua")
+  for _, file in ipairs(vim.fn.globpath(lua_dir, "**/*.lua", false, true)) do
+    vim.cmd.badd(vim.fn.fnameescape(file))
+  end
+end
+
+map("n", "<leader>ev", edit_config, { desc = "Edit config files" })
+map("n", "<leader>sv", "<Cmd>source $MYVIMRC<CR>", s)
+
+-- Gitgutter
+map("n", "<leader>ph", "<Cmd>GitGutterPreviewHunk<CR>", s)
+
+-- CoC
+map("n", "<leader>gg", "<Plug>(coc-implementation)", { silent = true, remap = true })
+map("n", "<leader>gt", "<Plug>(coc-type-definition)", { silent = true, remap = true })
+map("n", "<leader>gc", "<Plug>(coc-definition)", { silent = true, remap = true })
+map("n", "<leader>gr", "<Plug>(coc-references)", { silent = true, remap = true })
+map("n", "<leader>fi", "<Plug>(coc-fix-current)", { silent = true, remap = true })
+
+-- Use <Tab> to trigger completion and navigate to the next complete item
+local function check_backspace()
+  local col = vim.fn.col(".") - 1
+  return col == 0 or vim.fn.getline("."):sub(col, col):match("%s") ~= nil
+end
+
+map("i", "<Tab>", function()
+  if vim.fn["coc#pum#visible"]() == 1 then
+    return vim.fn["coc#pum#next"](1)
+  elseif check_backspace() then
+    return "<Tab>"
+  end
+  return vim.fn["coc#refresh"]()
+end, { silent = true, expr = true })
+
+-- NvimTree
+map("n", "<leader>tt", "<Cmd>NvimTreeOpen<CR>", s)
+
+-- Digraphs
+map("i", "<leader>bb", "<C-k>Sb", s)
+map("i", "<leader>yy", "<C-k>OK", s)
+map("i", "<leader>xx", "<C-k>XX", s)
+
+-- Windows and buffers
+map("n", "<leader>w", "<C-w>", s)
+map("n", "<leader><leader>", "<C-w>", s)
+map("", "<Tab>", "<Cmd>bnext<CR>")
+map("", "<S-Tab>", "<Cmd>bprevious<CR>")
+map("n", "<leader>qq", "<Cmd>quit<CR>", s)
+map("n", "<leader>wq", "<Cmd>wq<CR>", s)
+
+-- Focus
+map("n", "<leader>ff", "<Plug>FocusModeToggle", { silent = true, remap = true })
+
+-- General
+map("n", "<leader>sw", "<Cmd>set wrap<CR>", s)
+map("n", "<leader>nw", "<Cmd>set nowrap<CR>", s)
+map("n", "<leader>sn", "<Cmd>set number<CR>", s)
+map("n", "<leader>nn", "<Cmd>set nonumber<CR>", s)
+map("n", "<leader>jj", "<Cmd>edit ~/.local/journal.md<CR>", s)
+map("n", "<leader>sm", "<Cmd>set mouse=a<CR>", s)
+map("n", "<leader>nm", "<Cmd>set mouse=<CR>", s)
+map("n", "<leader>ww", [[<Cmd>%s/\s\+$//e<CR>]], s)
+
+-- Terminal
+map("n", "<leader>tr", "<Cmd>terminal<CR>", s)
+map("t", "<Esc>", [[<C-\><C-n>]], s)
+
+-- Word count of the PDF compiled from the current file
+local function pdf_word_count()
+  local pdf = vim.fn.expand("%:r") .. ".pdf"
+  if vim.fn.filereadable(pdf) == 0 then
+    vim.notify("No PDF found: " .. pdf, vim.log.levels.WARN)
+    return
+  end
+  local out = vim.system({ "sh", "-c", 'pdftotext "$1" - | wc -w', "sh", pdf }, { text = true }):wait()
+  print("PDF words: " .. vim.trim(out.stdout))
+end
+
+map("n", "<leader>wp", pdf_word_count, { desc = "PDF word count" })

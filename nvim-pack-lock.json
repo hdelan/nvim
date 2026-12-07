@@ -1,0 +1,82 @@
+{
+  "plugins": {
+    "barbar.nvim": {
+      "rev": "337ecfadb8bf005050990bf2f624dc4fc828dabd",
+      "src": "https://github.com/romgrk/barbar.nvim"
+    },
+    "coc.nvim": {
+      "rev": "5950d87e3bf9adcc6737526cc065b9c054b95f25",
+      "src": "https://github.com/neoclide/coc.nvim",
+      "version": "'release'"
+    },
+    "focus.vim": {
+      "rev": "7dd8f832e4e24d8b9f503af33287781fc57be404",
+      "src": "https://github.com/merlinrebrovic/focus.vim"
+    },
+    "formative.vim": {
+      "rev": "b0a5b5fc6e02043ecad7ee4e15a7d8006d99907f",
+      "src": "https://github.com/frasercrmck/formative.vim"
+    },
+    "git-blame.vim": {
+      "rev": "9d144b7bed5d8f1c9259551768b7f3b3d1294917",
+      "src": "https://github.com/zivyangll/git-blame.vim"
+    },
+    "gitsigns.nvim": {
+      "rev": "4bcd99167c265f135886b282baad77afe06206b2",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "markdown-drawer": {
+      "rev": "a3375a9fd537906f546df9c24ec9ff96404aed95",
+      "src": "https://github.com/Scuilion/markdown-drawer"
+    },
+    "nvim-tree.lua": {
+      "rev": "69eb0c34ed3d836d5a0d92d913b77dd73b054f2f",
+      "src": "https://github.com/nvim-tree/nvim-tree.lua"
+    },
+    "nvim-treesitter": {
+      "rev": "0195cd62fa89950f34c0e0d648ea7897ab85d4d3",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    },
+    "nvim-treesitter-context": {
+      "rev": "8decd73460d26ef0a0befb745d022dd1fc2c38b8",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
+    },
+    "nvim-web-devicons": {
+      "rev": "ec309a0eaff6ea967e58c275996155ab5c16938d",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
+    "offload-explorer.vim": {
+      "rev": "ac4f247e49c04bdacbf652e012902998bd752787",
+      "src": "https://github.com/hdelan/offload-explorer.vim"
+    },
+    "vim-fugitive": {
+      "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
+      "src": "https://github.com/tpope/vim-fugitive"
+    },
+    "vim-gitgutter": {
+      "rev": "90b75207bd9b55d8ac4af15f72b4e935462014d0",
+      "src": "https://github.com/airblade/vim-gitgutter"
+    },
+    "vim-llvm": {
+      "rev": "05ccc57d98398bddbbd71789c21914383fc9ad45",
+      "src": "https://github.com/rhysd/vim-llvm"
+    },
+    "vim-opencl": {
+      "rev": "2bf8dcb02850468e42f9f08a99e1fdb0011d02a0",
+      "src": "https://github.com/brgmnn/vim-opencl"
+    },
+    "vim-solarized8": {
+      "rev": "4433b4411de92b2446a4d32f0d8bf1b25c476bf9",
+      "src": "https://github.com/lifepillar/vim-solarized8"
+    },
+    "vim-synstax": {
+      "rev": "128eb8219d445a24a0c861a357e4adc0fbc0da27",
+      "src": "https://github.com/benknoble/vim-synstax"
+    },
+    "vimtex": {
+      "rev": "3f96503904db6acdb7108cd93a9580dd41e88555",
+      "src": "https://github.com/lervag/vimtex"
+    }
+  }
+}
