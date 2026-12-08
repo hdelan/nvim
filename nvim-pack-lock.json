@@ -9,6 +9,10 @@
       "src": "https://github.com/neoclide/coc.nvim",
       "version": "'release'"
     },
+    "diffview.nvim": {
+      "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
+      "src": "https://github.com/sindrets/diffview.nvim"
+    },
     "focus.vim": {
       "rev": "7dd8f832e4e24d8b9f503af33287781fc57be404",
       "src": "https://github.com/merlinrebrovic/focus.vim"
@@ -53,10 +57,6 @@
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"
-    },
-    "vim-gitgutter": {
-      "rev": "90b75207bd9b55d8ac4af15f72b4e935462014d0",
-      "src": "https://github.com/airblade/vim-gitgutter"
     },
     "vim-llvm": {
       "rev": "05ccc57d98398bddbbd71789c21914383fc9ad45",

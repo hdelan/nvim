@@ -29,8 +29,13 @@ end
 map("n", "<leader>ev", edit_config, { desc = "Edit config files" })
 map("n", "<leader>sv", "<Cmd>source $MYVIMRC<CR>", s)
 
--- Gitgutter
-map("n", "<leader>ph", "<Cmd>GitGutterPreviewHunk<CR>", s)
+-- Git: hunks (gitsigns) and diffs (diffview)
+map("n", "<leader>ph", "<Cmd>Gitsigns preview_hunk_inline<CR>", s)
+map("n", "]h", "<Cmd>Gitsigns nav_hunk next<CR>", s)
+map("n", "[h", "<Cmd>Gitsigns nav_hunk prev<CR>", s)
+map("n", "<leader>dv", "<Cmd>DiffviewOpen<CR>", s)
+map("n", "<leader>dc", "<Cmd>DiffviewClose<CR>", s)
+map("n", "<leader>dh", "<Cmd>DiffviewFileHistory %<CR>", s)
 
 -- CoC
 map("n", "<leader>gg", "<Plug>(coc-implementation)", { silent = true, remap = true })

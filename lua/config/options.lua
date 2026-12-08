@@ -11,6 +11,11 @@ o.colorcolumn = "80"
 o.background = "light"
 o.foldenable = false
 
+-- Better diffs: histogram algorithm, finer line matching, hatched filler lines
+o.diffopt = vim.tbl_filter(function(x) return not x:match("^linematch:") end, o.diffopt:get())
+o.diffopt:append({ "algorithm:histogram", "linematch:60" })
+o.fillchars:append({ diff = "╱" })
+
 o.tabstop = 2
 o.softtabstop = 2
 o.shiftwidth = 2

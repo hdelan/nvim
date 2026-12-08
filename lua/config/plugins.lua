@@ -25,7 +25,7 @@ vim.pack.add({
   gh("merlinrebrovic/focus.vim"),
   gh("lewis6991/gitsigns.nvim"),
   gh("romgrk/barbar.nvim"),
-  gh("airblade/vim-gitgutter"),
+  gh("sindrets/diffview.nvim"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("nvim-treesitter/nvim-treesitter-context"),
   gh("Scuilion/markdown-drawer"),
@@ -56,3 +56,9 @@ require("treesitter-context").setup({
   mode = "cursor", -- 'cursor' | 'topline'
   zindex = 20,
 })
+
+-- Git hunks in the sign column (replaces vim-gitgutter)
+require("gitsigns").setup()
+
+-- Side-by-side diffs and file history (:DiffviewOpen, :DiffviewFileHistory)
+require("diffview").setup({ enhanced_diff_hl = true })
