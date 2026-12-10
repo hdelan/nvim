@@ -6,9 +6,6 @@ vim.g.fmtv_clang_format_py = require("config.platform").clang_format_py
 vim.g.fmtv_no_mappings = 1
 vim.g.focus_use_default_mapping = 0
 vim.g.vimtex_compiler_latexmk = { aux_dir = ".build" }
--- coc's plugin file spawns its node server synchronously (~450 ms on Windows);
--- autocmds.lua starts it on the first non-markdown file instead.
-vim.g.coc_start_at_startup = 0
 -- vim-markdown's foldexpr runs over every line on load (~170 ms for a 4k-line
 -- file) even with foldenable off, which is how folds are used here.
 vim.g.vim_markdown_folding_disabled = 1
@@ -22,7 +19,6 @@ vim.pack.add({
   gh("hdelan/offload-explorer.vim"),
   gh("frasercrmck/formative.vim"),
   gh("zivyangll/git-blame.vim"),
-  { src = gh("neoclide/coc.nvim"), version = "release" },
   gh("benknoble/vim-synstax"),
   gh("brgmnn/vim-opencl"),
   gh("rhysd/vim-llvm"),

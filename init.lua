@@ -11,6 +11,7 @@ vim.g.maplocalleader = " "
 require("config.platform")
 require("config.options")
 require("config.plugins")
+require("config.lsp")
 require("config.keymaps")
 require("config.autocmds")
 

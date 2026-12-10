@@ -37,26 +37,35 @@ map("n", "<leader>dv", "<Cmd>DiffviewOpen<CR>", s)
 map("n", "<leader>dc", "<Cmd>DiffviewClose<CR>", s)
 map("n", "<leader>dh", "<Cmd>DiffviewFileHistory %<CR>", s)
 
--- CoC
-map("n", "<leader>gg", "<Plug>(coc-implementation)", { silent = true, remap = true })
-map("n", "<leader>gt", "<Plug>(coc-type-definition)", { silent = true, remap = true })
-map("n", "<leader>gc", "<Plug>(coc-definition)", { silent = true, remap = true })
-map("n", "<leader>gr", "<Plug>(coc-references)", { silent = true, remap = true })
-map("n", "<leader>fi", "<Plug>(coc-fix-current)", { silent = true, remap = true })
+-- LSP (see lsp.lua). Neovim's defaults also apply: K hover, grn rename,
+-- gra code action, grr references, gri implementation, [d / ]d diagnostics.
+map("n", "<leader>gg", vim.lsp.buf.implementation, s)
+map("n", "<leader>gt", vim.lsp.buf.type_definition, s)
+map("n", "<leader>gc", vim.lsp.buf.definition, s)
+map("n", "<leader>gr", vim.lsp.buf.references, s)
+-- Apply the fix-it for the diagnostic here (asks if there are several)
+map("n", "<leader>fi", function()
+  vim.lsp.buf.code_action({ context = { only = { "quickfix" } }, apply = true })
+end, s)
 
--- Use <Tab> to trigger completion and navigate to the next complete item
+-- <Tab>: next completion item, else LSP completion after a word, else a Tab.
 local function check_backspace()
   local col = vim.fn.col(".") - 1
   return col == 0 or vim.fn.getline("."):sub(col, col):match("%s") ~= nil
 end
 
 map("i", "<Tab>", function()
-  if vim.fn["coc#pum#visible"]() == 1 then
-    return vim.fn["coc#pum#next"](1)
-  elseif check_backspace() then
+  if vim.fn.pumvisible() == 1 then
+    return "<C-n>"
+  elseif check_backspace()
+    or #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/completion" }) == 0 then
     return "<Tab>"
   end
-  return vim.fn["coc#refresh"]()
+  vim.schedule(vim.lsp.completion.get)
+  return ""
+end, { silent = true, expr = true })
+map("i", "<S-Tab>", function()
+  return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>"
 end, { silent = true, expr = true })
 
 -- NvimTree

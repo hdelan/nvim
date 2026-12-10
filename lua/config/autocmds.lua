@@ -11,31 +11,6 @@ autocmd("VimEnter", {
   end,
 })
 
--- Keep coc off in markdown buffers (only those, unlike a global :CocDisable)
-autocmd({ "BufNewFile", "BufReadPre" }, {
-  group = augroup,
-  pattern = { "*.md", "*.markdown" },
-  callback = function() vim.b.coc_enabled = 0 end,
-})
-
--- Start coc lazily (see plugins.lua): on the first real file that isn't
--- markdown, since coc is kept off in markdown anyway.
-autocmd("BufEnter", {
-  group = augroup,
-  callback = function(ev)
-    local bo = vim.bo[ev.buf]
-    if bo.buftype ~= "" or ev.file == "" or bo.filetype == "markdown" then
-      return
-    end
-    vim.schedule(function()
-      if vim.fn["coc#rpc#started"]() == 0 then
-        vim.cmd("CocStart")
-      end
-    end)
-    return true -- run once
-  end,
-})
-
 -- Launching `nvim ~/journal.md` (e.g. the Neovim-Qt shortcut) starts at the end
 autocmd("VimEnter", {
   group = augroup,

@@ -4,11 +4,6 @@
       "rev": "337ecfadb8bf005050990bf2f624dc4fc828dabd",
       "src": "https://github.com/romgrk/barbar.nvim"
     },
-    "coc.nvim": {
-      "rev": "5950d87e3bf9adcc6737526cc065b9c054b95f25",
-      "src": "https://github.com/neoclide/coc.nvim",
-      "version": "'release'"
-    },
     "diffview.nvim": {
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
