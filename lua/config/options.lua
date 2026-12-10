@@ -23,6 +23,8 @@ o.expandtab = true
 o.smartindent = true
 
 vim.filetype.add({
-  extension = { ptx = "asm", clmetadata = "asm" },
+  -- .cl is always OpenCL here (the built-in check picks Lisp unless a /* comment
+  -- is in the first 4 lines)
+  extension = { cl = "opencl", ptx = "asm", clmetadata = "asm" },
   pattern = { [".*%.spv%.txt"] = "spirv" },
 })
