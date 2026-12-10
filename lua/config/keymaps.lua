@@ -118,3 +118,12 @@ local function pdf_word_count()
 end
 
 map("n", "<leader>wp", pdf_word_count, { desc = "PDF word count" })
+
+-- Markdown outline panel (lua/config/outline.lua), loaded on first use
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function(ev)
+    map("n", "<leader>o", function() require("config.outline").toggle() end,
+      { buffer = ev.buf, silent = true, desc = "Toggle markdown outline" })
+  end,
+})
