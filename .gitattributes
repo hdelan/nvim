@@ -1,0 +1,3 @@
+# vim.pack writes the lockfile with LF; pin it so autocrlf=true checkouts
+# (HDELANEY-SYCL) do not show it as modified and block pulls.
+nvim-pack-lock.json text eol=lf
