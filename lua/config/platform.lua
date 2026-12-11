@@ -32,29 +32,17 @@ vim.g.loaded_ruby_provider = 0
 
 vim.api.nvim_create_user_command("SetupPyVenv", function()
   local python = M.is_win and "python" or "python3"
-  local pkgs = { "install", "-q", "-U", "pynvim", "clang-format" }
-  local function done(p)
-    vim.schedule(function()
-      vim.notify(p.code == 0 and "venv ready; restart nvim" or (p.stderr or "") .. (p.stdout or ""),
-        p.code == 0 and vim.log.levels.INFO or vim.log.levels.ERROR)
-    end)
-  end
-  local function fail(r)
+  -- Errors go to stdout or stderr depending on the tool (Debian/Ubuntu's
+  -- "apt install python3-venv" hint is on stdout), so show both.
+  local function err(r)
     vim.schedule(function() vim.notify((r.stderr or "") .. (r.stdout or ""), vim.log.levels.ERROR) end)
   end
   vim.notify("Creating " .. venv .. " ...")
   vim.system({ python, "-m", "venv", venv }, {}, function(r)
-    if r.code == 0 then
-      return vim.system(vim.list_extend({ venv_python, "-m", "pip" }, pkgs), {}, done)
-    end
-    -- Debian/Ubuntu (incl. WSL) split ensurepip into python3.X-venv, which
-    -- needs sudo to install. Make the venv without pip and fill it with the
-    -- system/user pip instead (pip >= 22.3 for --python). The ensurepip
-    -- error goes to stdout there.
-    if not ((r.stderr or "") .. (r.stdout or "")):find("ensurepip") then return fail(r) end
-    vim.system({ python, "-m", "venv", "--clear", "--without-pip", venv }, {}, function(r2)
-      if r2.code ~= 0 then return fail(r2) end
-      vim.system(vim.list_extend({ python, "-m", "pip", "--python", venv_python }, pkgs), {}, done)
+    if r.code ~= 0 then return err(r) end
+    vim.system({ venv_python, "-m", "pip", "install", "-q", "-U", "pynvim", "clang-format" }, {}, function(p)
+      if p.code ~= 0 then return err(p) end
+      vim.schedule(function() vim.notify("venv ready; restart nvim") end)
     end)
   end)
 end, { desc = "Create the Python venv for pynvim + clang-format" })
